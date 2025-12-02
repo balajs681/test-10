@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cultural & Sport Event Data Tracker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        header {
+            background-color: rgba(44, 62, 80, 0.95);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        .card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+        }
+        button {
+            background-color: #667eea;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+            margin-top: 10px;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #764ba2;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .stat-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .stat-box .number {
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .stat-box .label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .data-table th {
+            background-color: #667eea;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        .data-table td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+        .data-table tr:hover {
+            background-color: #f9f9f9;
+        }
+        .export-btn {
+            background-color: #27ae60;
+            margin-top: 20px;
+        }
+        .export-btn:hover {
+            background-color: #229954;
+        }
+        .chart-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        footer {
+            background-color: rgba(44, 62, 80, 0.95);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Cultural & Sport Event Data Tracker</h1>
+            <p>Comprehensive Event Analytics & Data Collection System</p>
+        </header>
+
+        <div class="dashboard">
+            <!-- Event Data Collection -->
+            <div class="card">
+                <h3>📝 Event Information</h3>
+                <input type="text" id="eventName" placeholder="Event Name" required>
+                <select id="eventType" required>
+                    <option value="">Select Event Type</option>
+                    <option value="cultural">Cultural Event</option>
+                    <option value="sports">Sports Event</option>
+                    <option value="festival">Festival</option>
+                    <option value="workshop">Workshop</option>
+                    <option value="competition">Competition</option>
+                </select>
+                <input type="date" id="eventDate" required>
+                <input type="time" id="eventTime" required>
+                <input type="text" id="eventLocation" placeholder="Event Location" required>
+                <button onclick="recordEventData()">Record Event</button>
+            </div>
+
+            <!-- Attendance Data -->
+            <div class="card">
+                <h3>👥 Attendance Metrics</h3>
+                <input type="number" id="totalAttendees" placeholder="Total Attendees" min="0" required>
+                <input type="number" id="totalTickets" placeholder="Total Tickets Sold" min="0" required>
+                <input type="number" id="ticketPrice" placeholder="Average Ticket Price" min="0" step="0.01" required>
+                <input type="number" id="ageGroup" placeholder="Average Age" min="0" required>
+                <textarea id="attendeeNotes" placeholder="Attendee Demographics Notes" rows="3"></textarea>
+                <button onclick="recordAttendance()">Save Attendance Data</button>
+            </div>
+
+            <!-- Engagement Data -->
+            <div class="card">
+                <h3>💬 Engagement & Feedback</h3>
+                <input type="number" id="satisfactionRate" placeholder="Satisfaction Rate (0-100)" min="0" max="100" required>
+                <input type="number" id="socialMediaEngagement" placeholder="Social Media Interactions" min="0" required>
+                <input type="number" id="feedbackCount" placeholder="Total Feedback Responses" min="0" required>
+                <textarea id="generalFeedback" placeholder="General Feedback & Comments" rows="3"></textarea>
+                <button onclick="recordEngagement()">Save Engagement Data</button>
+            </div>
+
+            <!-- Performance Metrics -->
+            <div class="card">
+                <h3>📈 Performance Metrics</h3>
+                <input type="number" id="revenueGenerated" placeholder="Revenue Generated ($)" min="0" step="0.01" required>
+                <input type="number" id="costsIncurred" placeholder="Costs Incurred ($)" min="0" step="0.01" required>
+                <input type="number" id="participationRate" placeholder="Participation Rate (%)" min="0" max="100" required>
+                <textarea id="performanceNotes" placeholder="Performance Analysis Notes" rows="3"></textarea>
+                <button onclick="recordPerformance()">Save Performance Data</button>
+            </div>
+
+            <!-- Participant Experience -->
+            <div class="card">
+                <h3>⭐ Participant Experience</h3>
+                <input type="number" id="easeOfRegistration" placeholder="Registration Ease (1-10)" min="1" max="10" required>
+                <input type="number" id="venueRating" placeholder="Venue Rating (1-10)" min="1" max="10" required>
+                <input type="number" id="programQuality" placeholder="Program Quality (1-10)" min="1" max="10" required>
+                <input type="number" id="staffRating" placeholder="Staff Rating (1-10)" min="1" max="10" required>
+                <button onclick="recordExperience()">Save Experience Data</button>
+            </div>
+
+            <!-- Event Outcomes -->
+            <div class="card">
+                <h3>🎯 Event Outcomes</h3>
+                <textarea id="keyOutcomes" placeholder="Key Outcomes & Achievements" rows="3"></textarea>
+                <textarea id="challenges" placeholder="Challenges & Issues Faced" rows="3"></textarea>
+                <textarea id="improvements" placeholder="Suggested Improvements" rows="3"></textarea>
+                <button onclick="recordOutcomes()">Save Outcomes</button>
+            </div>
+        </div>
+
+        <!-- Statistics Dashboard -->
+        <div class="chart-container">
+            <h2 style="color: #667eea; margin-bottom: 20px;">📊 Event Statistics Dashboard</h2>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="number" id="totalEvents">0</div>
+                    <div class="label">Total Events Recorded</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number" id="totalAttendanceCount">0</div>
+                    <div class="label">Total Attendees</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number" id="avgSatisfaction">0%</div>
+                    <div class="label">Average Satisfaction</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number" id="totalRevenue">$0</div>
+                    <div class="label">Total Revenue Generated</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Table -->
+        <div class="card">
+            <h2 style="color: #667eea; margin-bottom: 20px;">📋 Event Records</h2>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Event Name</th>
+                        <th>Type</th>
+                        <th>Date</th>
+                        <th>Attendees</th>
+                        <th>Satisfaction</th>
+                        <th>Revenue</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="dataTableBody">
+                    <tr>
+                        <td colspan="7" style="text-align: center; color: #999;">No events recorded yet</td>
+                    </tr>
+                </tbody>
+            </table>
+            <button class="export-btn" onclick="exportData()">📥 Export All Data to CSV</button>
+            <button class="export-btn" style="background-color: #e74c3c;" onclick="clearAllData()">🗑️ Clear All Data</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Cultural & Sport Event Data Tracker. All rights reserved.</p>
+        <p>Improving community engagement through data-driven insights.</p>
+    </footer>
+
+    <script>
+        // API Configuration
+        const API_BASE_URL = 'http://localhost:5000/api';
+        let eventDatabase = [];
+        let currentEventId = null;
+        let backendAvailable = false;
+
+        // Fetch events from server or local storage
+        async function fetchEvents() {
+            if (backendAvailable) {
+                try {
+                    const response = await fetch(`${API_BASE_URL}/events`);
+                    if (!response.ok) throw new Error('Failed to fetch events');
+                    eventDatabase = await response.json();
+                    saveToLocalStorage();
+                    updateDashboard();
+                } catch (error) {
+                    console.error('Error fetching events:', error);
+                    loadFromLocalStorage();
+                }
+            } else {
+                loadFromLocalStorage();
+            }
+        }
+
+        // Record Event Data
+        async function recordEventData() {
+            const eventName = document.getElementById('eventName').value;
+            const eventType = document.getElementById('eventType').value;
+            const eventDate = document.getElementById('eventDate').value;
+            const eventTime = document.getElementById('eventTime').value;
+            const eventLocation = document.getElementById('eventLocation').value;
+
+            if (!eventName || !eventType || !eventDate || !eventTime || !eventLocation) {
+                alert('Please fill in all event information fields');
+                return;
+            }
+
+            const eventData = {
+                eventName,
+                eventType,
+                eventDate: new Date(eventDate),
+                eventTime,
+                eventLocation,
+                createdAt: new Date(),
+                updatedAt: new Date()
+            };
+
+            try {
+                if (backendAvailable) {
+                    const response = await fetch(`${API_BASE_URL}/events`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(eventData)
+                    });
+                    if (!response.ok) throw new Error('Failed to create event');
+                    const newEvent = await response.json();
+                    currentEventId = newEvent._id;
+                } else {
+                    eventData.id = Date.now().toString();
+                    eventDatabase.push(eventData);
+                    currentEventId = eventData.id;
+                    saveToLocalStorage();
+                }
+                
+                alert('Event recorded successfully!');
+                clearEventForm();
+                fetchEvents();
+            } catch (error) {
+                console.error('Error recording event:', error);
+                alert('Error recording event: ' + error.message);
+            }
+        }
+
+        // Record Attendance
+        async function recordAttendance() {
+            if (!currentEventId) {
+                alert('Please record an event first');
+                return;
+            }
+
+            const totalAttendees = parseInt(document.getElementById('totalAttendees').value) || 0;
+            const totalTickets = parseInt(document.getElementById('totalTickets').value) || 0;
+            const ticketPrice = parseFloat(document.getElementById('ticketPrice').value) || 0;
+            const ageGroup = parseInt(document.getElementById('ageGroup').value) || 0;
+            const attendeeNotes = document.getElementById('attendeeNotes').value;
+
+            const attendanceData = {
+                attendance: {
+                    totalAttendees, totalTickets, ticketPrice, ageGroup, attendeeNotes,
+                    recordedAt: new Date()
+                }
+            };
+
+            try {
+                if (backendAvailable) {
+                    const response = await fetch(`${API_BASE_URL}/events/${currentEventId}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(attendanceData)
+                    });
+                    if (!response.ok) throw new Error('Failed to save attendance');
+                } else {
+                    const event = eventDatabase.find(e => e.id === currentEventId || e._id === currentEventId);
+                    if (event) {
+                        event.attendance = attendanceData.attendance;
+                        saveToLocalStorage();
+                    }
+                }
+                
+                alert('Attendance data saved!');
+                fetchEvents();
+            } catch (error) {
+                console.error('Error saving attendance:', error);
+                alert('Error saving attendance: ' + error.message);
+            }
+        }
+
+        // Record Engagement
+        async function recordEngagement() {
+            if (!currentEventId) {
+                alert('Please record an event first');
+                return;
+            }
+
+            const satisfactionRate = parseInt(document.getElementById('satisfactionRate').value) || 0;
+            const socialMediaEngagement = parseInt(document.getElementById('socialMediaEngagement').value) || 0;
+            const feedbackCount = parseInt(document.getElementById('feedbackCount').value) || 0;
+            const generalFeedback = document.getElementById('generalFeedback').value;
+
+            const engagementData = {
+                engagement: {
+                    satisfactionRate, socialMediaEngagement, feedbackCount, generalFeedback,
+                    recordedAt: new Date()
+                }
+            };
+
+            try {
+                if (backendAvailable) {
+                    const response = await fetch(`${API_BASE_URL}/events/${currentEventId}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(engagementData)
+                    });
+                    if (!response.ok) throw new Error('Failed to save engagement');
+                } else {
+                    const event = eventDatabase.find(e => e.id === currentEventId || e._id === currentEventId);
+                    if (event) {
+                        event.engagement = engagementData.engagement;
+                        saveToLocalStorage();
+                    }
+                }
+                
+                alert('Engagement data saved!');
+                fetchEvents();
+            } catch (error) {
+                console.error('Error saving engagement:', error);
+                alert('Error saving engagement: ' + error.message);
+            }
+        }
+
+        // Record Performance
+        async function recordPerformance() {
+            if (!currentEventId) {
+                alert('Please record an event first');
+                return;
+            }
+
+            const revenueGenerated = parseFloat(document.getElementById('revenueGenerated').value) || 0;
+            const costsIncurred = parseFloat(document.getElementById('costsIncurred').value) || 0;
+            const participationRate = parseInt(document.getElementById('participationRate').value) || 0;
+            const performanceNotes = document.getElementById('performanceNotes').value;
+
+            const performanceData = {
+                performance: {
+                    revenueGenerated, costsIncurred,
+                    profit: revenueGenerated - costsIncurred,
+                    participationRate, performanceNotes,
+                    recordedAt: new Date()
+                }
+            };
+
+            try {
+                if (backendAvailable) {
+                    const response = await fetch(`${API_BASE_URL}/events/${currentEventId}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(performanceData)
+                    });
+                    if (!response.ok) throw new Error('Failed to save performance');
+                } else {
+                    const event = eventDatabase.find(e => e.id === currentEventId || e._id === currentEventId);
+                    if (event) {
+                        event.performance = performanceData.performance;
+                        saveToLocalStorage();
+                    }
+                }
+                
+                alert('Performance data saved!');
+                fetchEvents();
+            } catch (error) {
+                console.error('Error saving performance:', error);
+                alert('Error saving performance: ' + error.message);
+            }
+        }
+
+        // Record Experience
+        async function recordExperience() {
+            if (!currentEventId) {
+                alert('Please record an event first');
+                return;
+            }
+
+            const easeOfRegistration = parseInt(document.getElementById('easeOfRegistration').value) || 0;
+            const venueRating = parseInt(document.getElementById('venueRating').value) || 0;
+            const programQuality = parseInt(document.getElementById('programQuality').value) || 0;
+            const staffRating = parseInt(document.getElementById('staffRating').value) || 0;
+
+            const experienceData = {
+                experience: {
+                    easeOfRegistration, venueRating, programQuality, staffRating,
+                    averageRating: (easeOfRegistration + venueRating + programQuality + staffRating) / 4,
+                    recordedAt: new Date()
+                }
+            };
+
+            try {
+                if (backendAvailable) {
+                    const response = await fetch(`${API_BASE_URL}/events/${currentEventId}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(experienceData)
+                    });
+                    if (!response.ok) throw new Error('Failed to save experience');
+                } else {
+                    const event = eventDatabase.find(e => e.id === currentEventId || e._id === currentEventId);
+                    if (event) {
+                        event.experience = experienceData.experience;
+                        saveToLocalStorage();
+                    }
+                }
+                
+                alert('Experience data saved!');
+                fetchEvents();
+            } catch (error) {
+                console.error('Error saving experience:', error);
+                alert('Error saving experience: ' + error.message);
+            }
+        }
+
+        // Record Outcomes
+        async function recordOutcomes() {
+            if (!currentEventId) {
+                alert('Please record an event first');
+                return;
+            }
+
+            const keyOutcomes = document.getElementById('keyOutcomes').value;
+            const challenges = document.getElementById('challenges').value;
+            const improvements = document.getElementById('improvements').value;
+
+            const outcomesData = {
+                outcomes: {
+                    keyOutcomes, challenges, improvements,
+                    recordedAt: new Date()
+                }
+            };
+
+            try {
+                if (backendAvailable) {
+                    const response = await fetch(`${API_BASE_URL}/events/${currentEventId}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(outcomesData)
+                    });
+                    if (!response.ok) throw new Error('Failed to save outcomes');
+                } else {
+                    const event = eventDatabase.find(e => e.id === currentEventId || e._id === currentEventId);
+                    if (event) {
+                        event.outcomes = outcomesData.outcomes;
+                        saveToLocalStorage();
+                    }
+                }
+                
+                alert('Outcomes data saved!');
+                fetchEvents();
+            } catch (error) {
+                console.error('Error saving outcomes:', error);
+                alert('Error saving outcomes: ' + error.message);
+            }
+        }
+
+        // Update Dashboard
+        function updateDashboard() {
+            const totalEvents = eventDatabase.length;
+            let totalAttendees = 0, totalSatisfaction = 0, satisfactionCount = 0, totalRevenue = 0;
+
+            eventDatabase.forEach(event => {
+                if (event.attendance) totalAttendees += event.attendance.totalAttendees || 0;
+                if (event.engagement) {
+                    totalSatisfaction += event.engagement.satisfactionRate || 0;
+                    satisfactionCount++;
+                }
+                if (event.performance) totalRevenue += event.performance.revenueGenerated || 0;
+            });
+
+            document.getElementById('totalEvents').textContent = totalEvents;
+            document.getElementById('totalAttendanceCount').textContent = totalAttendees.toLocaleString();
+            document.getElementById('avgSatisfaction').textContent = satisfactionCount > 0 ? Math.round(totalSatisfaction / satisfactionCount) + '%' : '0%';
+            document.getElementById('totalRevenue').textContent = '$' + totalRevenue.toFixed(2);
+
+            const tbody = document.getElementById('dataTableBody');
+            tbody.innerHTML = '';
+
+            if (eventDatabase.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; color: #999;">No events recorded yet</td></tr>';
+            } else {
+                eventDatabase.forEach(event => {
+                    const row = tbody.insertRow();
+                    const eventId = event._id || event.id;
+                    const eventDate = event.eventDate ? new Date(event.eventDate).toLocaleDateString() : 'N/A';
+                    row.innerHTML = `
+                        <td>${event.eventName}</td>
+                        <td>${event.eventType}</td>
+                        <td>${eventDate}</td>
+                        <td>${event.attendance ? event.attendance.totalAttendees : 'N/A'}</td>
+                        <td>${event.engagement ? event.engagement.satisfactionRate + '%' : 'N/A'}</td>
+                        <td>${event.performance ? '$' + event.performance.revenueGenerated.toFixed(2) : 'N/A'}</td>
+                        <td><button onclick="deleteEvent('${eventId}')" style="background-color: #e74c3c; width: 80px;">Delete</button></td>
+                    `;
+                });
+            }
+        }
+
+        // Export Data to CSV
+        async function exportData() {
+            if (eventDatabase.length === 0) {
+                alert('No data to export');
+                return;
+            }
+
+            let csv = 'Event Name,Type,Date,Location,Total Attendees,Satisfaction Rate,Revenue,Profit\n';
+            eventDatabase.forEach(event => {
+                const eventDate = event.eventDate ? new Date(event.eventDate).toLocaleDateString() : 'N/A';
+                const attendance = event.attendance ? event.attendance.totalAttendees : 'N/A';
+                const satisfaction = event.engagement ? event.engagement.satisfactionRate : 'N/A';
+                const revenue = event.performance ? event.performance.revenueGenerated : 'N/A';
+                const profit = event.performance ? event.performance.profit : 'N/A';
+                csv += `"${event.eventName}","${event.eventType}","${eventDate}","${event.eventLocation}",${attendance},${satisfaction},"${revenue}","${profit}"\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `event-data-${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+            window.URL.revokeObjectURL(url);
+        }
+
+        // Delete Event
+        async function deleteEvent(id) {
+            if (confirm('Are you sure you want to delete this event record?')) {
+                try {
+                    if (backendAvailable) {
+                        const response = await fetch(`${API_BASE_URL}/events/${id}`, { method: 'DELETE' });
+                        if (!response.ok) throw new Error('Failed to delete event');
+                    } else {
+                        eventDatabase = eventDatabase.filter(event => event._id !== id && event.id !== id);
+                        saveToLocalStorage();
+                    }
+                    alert('Event deleted successfully');
+                    fetchEvents();
+                } catch (error) {
+                    console.error('Error deleting event:', error);
+                    alert('Error deleting event: ' + error.message);
+                }
+            }
+        }
+
+        // Clear All Data
+        async function clearAllData() {
+            if (confirm('Are you sure you want to clear ALL event data? This cannot be undone.')) {
+                try {
+                    if (backendAvailable) {
+                        for (let event of eventDatabase) {
+                            await fetch(`${API_BASE_URL}/events/${event._id}`, { method: 'DELETE' });
+                        }
+                    } else {
+                        eventDatabase = [];
+                        saveToLocalStorage();
+                    }
+                    alert('All data cleared!');
+                    fetchEvents();
+                } catch (error) {
+                    console.error('Error clearing data:', error);
+                    alert('Error clearing data: ' + error.message);
+                }
+            }
+        }
+
+        // Clear Event Form
+        function clearEventForm() {
+            document.getElementById('eventName').value = '';
+            document.getElementById('eventType').value = '';
+            document.getElementById('eventDate').value = '';
+            document.getElementById('eventTime').value = '';
+            document.getElementById('eventLocation').value = '';
+        }
+
+        // Record Event Data
+        async function recordEventData() {
+            const eventName = document.getElementById('eventName').value;
+            const eventType = document.getElementById('eventType').value;
+            const eventDate = document.getElementById('eventDate').value;
+            const eventTime = document.getElementById('eventTime').value;
+            const eventLocation = document.getElementById('eventLocation').value;
+
+            if (!eventName || !eventType || !eventDate || !eventTime || !eventLocation) {
+                alert('Please fill in all event information fields');
+                return;
+            }
+
+            const eventData = {
+                eventName,
+                eventType,
+                eventDate: new Date(eventDate),
+                eventTime,
+                eventLocation
+            };
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/events`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(eventData)
+                });
+
+                if (!response.ok) throw new Error('Failed to create event');
+                const newEvent = await response.json();
+                currentEventId = newEvent._id;
+                alert('Event recorded successfully!');
+                clearEventForm();
+                fetchEvents();
+            } catch (error) {
+                console.error('Error recording event:', error);
+                alert('Error recording event: ' + error.message);
+            }
+        }
+
+        // Record Attendance
+        async function recordAttendance() {
+            if (!currentEventId) {
+                alert('Please record an event first');
+                return;
+            }
+
+            const totalAttendees = parseInt(document.getElementById('totalAttendees').value);
+            const totalTickets = parseInt(document.getElementById('totalTickets').value);
+            const ticketPrice = parseFloat(document.getElementById('ticketPrice').value);
+            const ageGroup = parseInt(document.getElementById('ageGroup').value);
+            const attendeeNotes = document.getElementById('attendeeNotes').value;
+
+            const attendanceData = {
+                attendance: {
+                    totalAttendees,
+                    totalTickets,
+                    ticketPrice,
+                    ageGroup,
+                    attendeeNotes,
+                    recordedAt: new Date()
+                }
+            };
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/events/${currentEventId}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(attendanceData)
+                });
+
+                if (!response.ok) throw new Error('Failed to save attendance');
+                alert('Attendance data saved!');
+                fetchEvents();
+            } catch (error) {
+                console.error('Error saving attendance:', error);
+                alert('Error saving attendance: ' + error.message);
+            }
+        }
+
+        // Record Engagement
+        async function recordEngagement() {
+            if (!currentEventId) {
+                alert('Please record an event first');
+                return;
+            }
+
+            const satisfactionRate = parseInt(document.getElementById('satisfactionRate').value);
+            const socialMediaEngagement = parseInt(document.getElementById('socialMediaEngagement').value);
+            const feedbackCount = parseInt(document.getElementById('feedbackCount').value);
+            const generalFeedback = document.getElementById('generalFeedback').value;
+
+            const engagementData = {
+                engagement: {
+                    satisfactionRate,
+                    socialMediaEngagement,
+                    feedbackCount,
+                    generalFeedback,
+                    recordedAt: new Date()
+                }
+            };
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/events/${currentEventId}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(engagementData)
+                });
+
+                if (!response.ok) throw new Error('Failed to save engagement');
+                alert('Engagement data saved!');
+                fetchEvents();
+            } catch (error) {
+                console.error('Error saving engagement:', error);
+                alert('Error saving engagement: ' + error.message);
+            }
+        }
+
+        // Record Performance
+        async function recordPerformance() {
+            if (!currentEventId) {
+                alert('Please record an event first');
+                return;
+            }
+
+            const revenueGenerated = parseFloat(document.getElementById('revenueGenerated').value);
+            const costsIncurred = parseFloat(document.getElementById('costsIncurred').value);
+            const participationRate = parseInt(document.getElementById('participationRate').value);
+            const performanceNotes = document.getElementById('performanceNotes').value;
+
+            const performanceData = {
+                performance: {
+                    revenueGenerated,
+                    costsIncurred,
+                    profit: revenueGenerated - costsIncurred,
+                    participationRate,
+                    performanceNotes,
+                    recordedAt: new Date()
+                }
+            };
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/events/${currentEventId}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(performanceData)
+                });
+
+                if (!response.ok) throw new Error('Failed to save performance');
+                alert('Performance data saved!');
+                fetchEvents();
+            } catch (error) {
+                console.error('Error saving performance:', error);
+                alert('Error saving performance: ' + error.message);
+            }
+        }
+
+        // Record Experience
+        async function recordExperience() {
+            if (!currentEventId) {
+                alert('Please record an event first');
+                return;
+            }
+
+            const easeOfRegistration = parseInt(document.getElementById('easeOfRegistration').value);
+            const venueRating = parseInt(document.getElementById('venueRating').value);
+            const programQuality = parseInt(document.getElementById('programQuality').value);
+            const staffRating = parseInt(document.getElementById('staffRating').value);
+
+            const experienceData = {
+                experience: {
+                    easeOfRegistration,
+                    venueRating,
+                    programQuality,
+                    staffRating,
+                    averageRating: (easeOfRegistration + venueRating + programQuality + staffRating) / 4,
+                    recordedAt: new Date()
+                }
+            };
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/events/${currentEventId}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(experienceData)
+                });
+
+                if (!response.ok) throw new Error('Failed to save experience');
+                alert('Experience data saved!');
+                fetchEvents();
+            } catch (error) {
+                console.error('Error saving experience:', error);
+                alert('Error saving experience: ' + error.message);
+            }
+        }
+
+        // Record Outcomes
+        async function recordOutcomes() {
+            if (!currentEventId) {
+                alert('Please record an event first');
+                return;
+            }
+
+            const keyOutcomes = document.getElementById('keyOutcomes').value;
+            const challenges = document.getElementById('challenges').value;
+            const improvements = document.getElementById('improvements').value;
+
+            const outcomesData = {
+                outcomes: {
+                    keyOutcomes,
+                    challenges,
+                    improvements,
+                    recordedAt: new Date()
+                }
+            };
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/events/${currentEventId}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(outcomesData)
+                });
+
+                if (!response.ok) throw new Error('Failed to save outcomes');
+                alert('Outcomes data saved!');
+                fetchEvents();
+            } catch (error) {
+                console.error('Error saving outcomes:', error);
+                alert('Error saving outcomes: ' + error.message);
+            }
+        }
+
+        // Update Dashboard
+        function updateDashboard() {
+            const totalEvents = eventDatabase.length;
+            let totalAttendees = 0;
+            let totalSatisfaction = 0;
+            let satisfactionCount = 0;
+            let totalRevenue = 0;
+
+            eventDatabase.forEach(event => {
+                if (event.attendance) {
+                    totalAttendees += event.attendance.totalAttendees || 0;
+                }
+                if (event.engagement) {
+                    totalSatisfaction += event.engagement.satisfactionRate || 0;
+                    satisfactionCount++;
+                }
+                if (event.performance) {
+                    totalRevenue += event.performance.revenueGenerated || 0;
+                }
+            });
+
+            document.getElementById('totalEvents').textContent = totalEvents;
+            document.getElementById('totalAttendanceCount').textContent = totalAttendees.toLocaleString();
+            document.getElementById('avgSatisfaction').textContent = 
+                satisfactionCount > 0 ? Math.round(totalSatisfaction / satisfactionCount) + '%' : '0%';
+            document.getElementById('totalRevenue').textContent = '$' + totalRevenue.toFixed(2);
+
+            // Update data table
+            const tbody = document.getElementById('dataTableBody');
+            tbody.innerHTML = '';
+
+            if (eventDatabase.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; color: #999;">No events recorded yet</td></tr>';
+            } else {
+                eventDatabase.forEach(event => {
+                    const row = tbody.insertRow();
+                    row.innerHTML = `
+                        <td>${event.eventName}</td>
+                        <td>${event.eventType}</td>
+                        <td>${new Date(event.eventDate).toLocaleDateString()}</td>
+                        <td>${event.attendance ? event.attendance.totalAttendees : 'N/A'}</td>
+                        <td>${event.engagement ? event.engagement.satisfactionRate + '%' : 'N/A'}</td>
+                        <td>${event.performance ? '$' + event.performance.revenueGenerated.toFixed(2) : 'N/A'}</td>
+                        <td><button onclick="deleteEvent('${event._id}')" style="background-color: #e74c3c; width: 80px;">Delete</button></td>
+                    `;
+                });
+            }
+        }
+
+        // Export Data to CSV
+        async function exportData() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/export/csv`);
+                if (!response.ok) throw new Error('Failed to export data');
+                
+                const blob = await response.blob();
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `event-data-${new Date().toISOString().split('T')[0]}.csv`;
+                a.click();
+                window.URL.revokeObjectURL(url);
+            } catch (error) {
+                console.error('Error exporting data:', error);
+                alert('Error exporting data: ' + error.message);
+            }
+        }
+
+        // Delete Event
+        async function deleteEvent(id) {
+            if (confirm('Are you sure you want to delete this event record?')) {
+                try {
+                    const response = await fetch(`${API_BASE_URL}/events/${id}`, {
+                        method: 'DELETE'
+                    });
+                    if (!response.ok) throw new Error('Failed to delete event');
+                    alert('Event deleted successfully');
+                    fetchEvents();
+                } catch (error) {
+                    console.error('Error deleting event:', error);
+                    alert('Error deleting event: ' + error.message);
+                }
+            }
+        }
+
+        // Clear All Data
+        async function clearAllData() {
+            if (confirm('Are you sure you want to clear ALL event data? This cannot be undone.')) {
+                try {
+                    for (let event of eventDatabase) {
+                        await fetch(`${API_BASE_URL}/events/${event._id}`, {
+                            method: 'DELETE'
+                        });
+                    }
+                    alert('All data cleared!');
+                    fetchEvents();
+                } catch (error) {
+                    console.error('Error clearing data:', error);
+                    alert('Error clearing data: ' + error.message);
+                }
+            }
+        }
+
+        // Clear Event Form
+        function clearEventForm() {
+            document.getElementById('eventName').value = '';
+            document.getElementById('eventType').value = '';
+            document.getElementById('eventDate').value = '';
+            document.getElementById('eventTime').value = '';
+            document.getElementById('eventLocation').value = '';
+        }
+
+        // Initialize on page load
+        window.addEventListener('load', async () => {
+            // Check if backend is available
+            try {
+                const response = await fetch('http://localhost:5000/api/health', { timeout: 5000 });
+                backendAvailable = response.ok;
+                console.log('Backend available:', backendAvailable);
+                if (backendAvailable) {
+                    console.log('Connected to backend server');
+                    fetchEvents();
+                } else {
+                    console.log('Using local storage (backend not available)');
+                    loadFromLocalStorage();
+                }
+            } catch (error) {
+                console.warn('Backend not available, using local storage:', error.message);
+                backendAvailable = false;
+                loadFromLocalStorage();
+            }
+        });
+
+        // Load from local storage
+        function loadFromLocalStorage() {
+            const stored = localStorage.getItem('eventDatabase');
+            if (stored) {
+                try {
+                    eventDatabase = JSON.parse(stored);
+                } catch (e) {
+                    eventDatabase = [];
+                }
+            }
+            updateDashboard();
+        }
+
+        // Save to local storage
+        function saveToLocalStorage() {
+            localStorage.setItem('eventDatabase', JSON.stringify(eventDatabase));
+        }
+    </script>
+</body>
+</html>

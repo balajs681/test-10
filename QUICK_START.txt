@@ -1,0 +1,197 @@
+EVENT TRACKER - QUICK START VISUAL GUIDE
+==========================================
+
+BEFORE YOU START:
+✓ Node.js installed? Check: node --version in PowerShell
+✓ Internet connection? Required for some steps
+✓ MongoDB account/installation? Will setup in Step 3
+
+
+COMPLETE THESE STEPS IN ORDER:
+=====================================
+
+STEP 1: INSTALL DEPENDENCIES
+─────────────────────────────────
+What: Downloads all required software packages
+Time: 2-5 minutes
+
+HOW:
+  1. Open PowerShell in your project folder
+  2. Type:  .\quick-start.bat
+  3. Choose option 1
+  4. Wait for completion
+  
+DONE? See "node_modules" folder in your project ✓
+
+
+STEP 2: SETUP MONGODB
+─────────────────────────────────
+What: Database to store your event data
+Time: 5-10 minutes
+
+CHOOSE ONE:
+
+  OPTION A - MongoDB Atlas (Cloud) - RECOMMENDED
+  ──────────────────────────────────────────────
+  1. Open: MONGODB_SETUP.md
+  2. Follow: "Option 1: MongoDB Atlas"
+  3. Update: .env file with connection string
+  
+  OR
+  
+  OPTION B - MongoDB Local
+  ────────────────────────
+  1. Open: MONGODB_SETUP.md
+  2. Follow: "Option 2: MongoDB Local Installation"
+  3. Start: MongoDB service
+
+DONE? Can connect to MongoDB ✓
+
+
+STEP 3: START BACKEND SERVER
+─────────────────────────────────
+What: Runs the application server
+Time: 30 seconds
+
+HOW:
+  1. Open PowerShell in your project folder
+  2. Type:  npm run dev
+     OR
+     .\start-server.bat
+  3. See message: "Server running on port 5000"
+
+IMPORTANT: Keep this PowerShell window OPEN
+           Don't close it while using the app
+
+DONE? See "Server running on port 5000" ✓
+
+
+STEP 4: OPEN THE APPLICATION
+─────────────────────────────────
+What: Opens the web app in your browser
+Time: Instant
+
+HOW:
+  1. Open ANOTHER PowerShell window
+  2. Go to your project folder
+  3. Type:  .\quick-start.bat
+  4. Choose option 3
+     OR
+     Double-click: jhon.html
+  
+DONE? Webpage opens in your browser ✓
+
+
+STEP 5: TEST THE APPLICATION
+─────────────────────────────────
+What: Make sure everything works
+Time: 2 minutes
+
+HOW:
+  1. In the app, fill in:
+     - Event Name: "Test Event"
+     - Event Type: Choose one
+     - Date: Pick today
+     - Time: Any time
+     - Location: "Test Location"
+  
+  2. Click: "Record Event"
+  
+  3. See: Success message
+  
+  4. Scroll down: See your event in the table
+  
+  5. Refresh page: Data is still there!
+
+DONE? Event appears in table and survives refresh ✓
+
+
+YOU'RE DONE! 🎉
+═════════════════════════════════════════════
+
+Now you can:
+  ✓ Record events
+  ✓ Add attendance data
+  ✓ Add engagement metrics
+  ✓ Track performance
+  ✓ Export data to CSV
+  ✓ All data saves automatically!
+
+
+USING IT AGAIN LATER:
+════════════════════════════════
+
+Each time you want to use the app:
+
+  1. Start Backend:
+     Open PowerShell in your project folder
+     Type: npm run dev
+     
+  2. Open App:
+     Double-click: jhon.html
+     
+  3. Use the app normally
+     
+  4. When done:
+     Stop backend (Ctrl+C in PowerShell)
+
+
+QUICK REFERENCE COMMANDS:
+═══════════════════════════
+
+Start backend:           npm run dev
+Install dependencies:    npm install
+View logs:              Check PowerShell window
+Check Node version:     node --version
+Check npm version:      npm --version
+
+
+COMMON ISSUES & FIXES:
+════════════════════════
+
+❌ "npm is not recognized"
+✓ Install Node.js from nodejs.org
+
+❌ "Cannot connect to MongoDB"
+✓ Make sure MongoDB is running
+✓ Check connection string in .env
+
+❌ "Cannot reach localhost:5000"
+✓ Backend not started - run: npm run dev
+
+❌ "Data not saving"
+✓ Backend might not be running
+✓ Open browser console (F12) - look for errors
+
+❌ "Page looks broken"
+✓ Hard refresh: Ctrl+Shift+R
+✓ Clear browser cache
+
+
+FOLDER STRUCTURE:
+═════════════════════════════
+
+test 10/
+  ├── jhon.html              ← Open this file
+  ├── server.js              ← Backend code
+  ├── package.json           ← Dependencies list
+  ├── .env                   ← Configuration
+  ├── node_modules/          ← Installed packages
+  ├── install.bat            ← Installation script
+  ├── start-server.bat       ← Server starter
+  ├── quick-start.bat        ← Menu (easiest)
+  ├── SETUP_GUIDE.md         ← Detailed guide
+  ├── MONGODB_SETUP.md       ← MongoDB guide
+  └── README.md              ← Full documentation
+
+
+NEED HELP?
+═════════════════════════════
+
+1. Read the error message carefully
+2. Check SETUP_GUIDE.md for detailed steps
+3. Check MONGODB_SETUP.md for database help
+4. Open browser F12 console for app errors
+5. Check PowerShell window for server errors
+
+Good luck! You can do this! 🚀

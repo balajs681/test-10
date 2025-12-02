@@ -1,0 +1,386 @@
+STEP-BY-STEP INSTRUCTIONS - FOLLOW EXACTLY
+===========================================
+
+⚠️ IMPORTANT: Do the steps IN ORDER. Do not skip any!
+
+
+STEP 1: INSTALL DEPENDENCIES
+═════════════════════════════════════════════════════════
+
+Frame 1: Close all programs
+──────────────────────────
+  1. Close all open windows
+  2. Close your browser
+  3. Close anything else running
+
+
+Frame 2: Open PowerShell
+──────────────────────────
+  1. Go to your folder: C:\Users\mahen\OneDrive\Desktop\test 10
+  2. Right-click in empty space
+  3. Click "Open in PowerShell"
+  
+  You should see a blue/black window appear
+
+
+Frame 3: Verify Node.js is installed
+──────────────────────────────────────
+  1. In PowerShell, type: node --version
+  2. Press Enter
+  
+  You should see something like: v18.12.0
+  
+  If you see "command not found":
+    → Download Node.js from nodejs.org
+    → Run the installer
+    → Restart computer
+    → Come back here
+
+
+Frame 4: Start installation
+──────────────────────────────
+  1. In PowerShell, type: .\install.bat
+  2. Press Enter
+  3. Watch as it installs packages
+  
+  This takes 2-5 minutes
+
+
+Frame 5: Wait for completion
+──────────────────────────────
+  You should see text scrolling
+  Eventually you'll see:
+  
+    ================================================
+    ✓ Installation Complete!
+    ================================================
+    
+  Then it will show next steps
+
+
+Frame 6: Press any key to continue
+──────────────────────────────────────
+  The window will say "Press any key to continue"
+  Press any key (like spacebar or Enter)
+  
+  The menu will appear
+
+
+Frame 7: Verify installation worked
+──────────────────────────────────────
+  1. Look at your folder
+  2. You should see a new folder: node_modules
+  3. If yes → SUCCESS ✓
+
+
+═════════════════════════════════════════════════════════
+
+STEP 2: SETUP MONGODB
+═════════════════════════════════════════════════════════
+
+YOU CHOOSE ONE PATH (A or B):
+
+
+PATH A: MONGODB ATLAS (Cloud - Easy, Recommended)
+─────────────────────────────────────────────────
+
+Frame 1: Go to MongoDB website
+────────────────────────────
+  1. Open your browser
+  2. Go to: https://www.mongodb.com/cloud/atlas
+  3. Click "Sign Up"
+
+
+Frame 2: Create account
+──────────────────────
+  1. Fill in your email
+  2. Fill in password
+  3. Click "Create Account"
+  4. Check your email for verification
+  5. Click the verification link in your email
+
+
+Frame 3: Create a cluster (database)
+───────────────────────────────────
+  1. Sign in to MongoDB Atlas
+  2. Click "Build a Cluster"
+  3. Choose "Free" tier (M0)
+  4. Select region closest to you (e.g., US West, Europe)
+  5. Click "Create Cluster"
+  6. Wait 2-3 minutes for it to create
+
+
+Frame 4: Create database user
+──────────────────────────────
+  1. In left menu, click "Database Access"
+  2. Click "Add New Database User"
+  3. Username: eventtracker
+  4. Password: YourPassword123 (remember this!)
+  5. Click "Add User"
+
+
+Frame 5: Whitelist your IP
+──────────────────────────
+  1. In left menu, click "Network Access"
+  2. Click "Add IP Address"
+  3. Click "Allow Access from Anywhere"
+  4. Click "Confirm"
+
+
+Frame 6: Get connection string
+───────────────────────────────
+  1. Go back to "Clusters"
+  2. Click "Connect" button
+  3. Click "Connect your application"
+  4. Copy the entire connection string
+  5. It looks like:
+     mongodb+srv://eventtracker:password@cluster.mongodb.net/event-tracker
+
+
+Frame 7: Update .env file
+─────────────────────────
+  1. In your project folder, find: .env
+  2. Right-click → Open With → Notepad
+  3. Find the line: MONGODB_URI=mongodb://localhost:27017/event-tracker
+  4. Replace it with your connection string
+  5. Change "password" to your actual password
+  6. Save and close
+
+
+Frame 8: Verify
+───────────────
+  You're done with MongoDB! ✓
+
+
+─────────────────────────────────────────────────────────
+
+OR
+
+PATH B: MONGODB LOCAL (On your computer)
+────────────────────────────────────────
+
+
+Frame 1: Download MongoDB
+───────────────────────
+  1. Go to: https://www.mongodb.com/try/download/community
+  2. Download the installer for Windows
+  3. Look for the .msi file
+
+
+Frame 2: Install MongoDB
+────────────────────────
+  1. Double-click the installer
+  2. Click "Next"
+  3. Accept the license → Click "Next"
+  4. At "Service Configuration", choose "Install as Windows Service"
+  5. Click "Next" through everything
+  6. Click "Install"
+  7. Wait for installation
+  8. Click "Finish"
+
+
+Frame 3: Restart computer
+──────────────────────────
+  1. Your computer may need to restart
+  2. If prompted, restart now
+
+
+Frame 4: Verify MongoDB installed
+──────────────────────────────────
+  1. Open PowerShell
+  2. Type: mongosh
+  3. You should see connection info
+  4. Type: exit
+
+
+Frame 5: You're done!
+────────────────────
+  MongoDB is now ready ✓
+
+
+═════════════════════════════════════════════════════════
+
+STEP 3: START BACKEND SERVER
+═════════════════════════════════════════════════════════
+
+⚠️ KEEP THIS WINDOW OPEN! Do not close it while using the app!
+
+
+Frame 1: Open PowerShell
+──────────────────────
+  1. Go to your project folder
+  2. Right-click in empty space
+  3. Click "Open in PowerShell"
+
+
+Frame 2: Start the server
+──────────────────────────
+  1. Type: npm run dev
+  2. Press Enter
+  3. Wait a few seconds
+
+
+Frame 3: Look for this message
+──────────────────────────────
+  You should see:
+  
+    Server running on port 5000
+    MongoDB connected successfully
+    
+  If you see this → SUCCESS ✓
+  
+  If you see errors:
+    → Make sure MongoDB is running
+    → Try again
+    → Restart computer and retry
+
+
+Frame 4: Leave it open!
+──────────────────────
+  This window must stay open
+  Do NOT close it
+  Minimize if needed
+
+
+═════════════════════════════════════════════════════════
+
+STEP 4: OPEN THE APP
+═════════════════════════════════════════════════════════
+
+Frame 1: Open new PowerShell
+───────────────────────────
+  1. Open ANOTHER PowerShell window (keep first one open!)
+  2. Go to your project folder
+  3. Right-click → "Open in PowerShell"
+
+
+Frame 2: Option A - Quick start menu
+──────────────────────────────────────
+  1. Type: .\quick-start.bat
+  2. Press Enter
+  3. Choose option 3
+  4. Browser opens automatically
+
+
+Frame 3: Option B - Direct open
+────────────────────────────────
+  1. Go to your project folder
+  2. Find: jhon.html
+  3. Double-click it
+  4. It opens in your browser
+
+
+Frame 4: You should see
+──────────────────────
+  A webpage with:
+    - Purple/blue gradient background
+    - Input forms to enter event data
+    - A statistics section showing totals
+    - An "Event Records" table at the bottom
+
+
+═════════════════════════════════════════════════════════
+
+STEP 5: TEST IT WORKS
+═════════════════════════════════════════════════════════
+
+Frame 1: Fill in the form
+──────────────────────────
+  Look at the first box "Event Information"
+  
+  1. Type in "Event Name": "Music Festival"
+  2. Click "Event Type" dropdown: Select "Cultural Event"
+  3. Click "Date": Pick today or any date
+  4. Click "Time": Pick any time
+  5. Type in "Location": "My City"
+
+
+Frame 2: Click Record Event
+────────────────────────────
+  1. Click the button: "Record Event"
+  2. You should see: "Event recorded successfully!"
+
+
+Frame 3: Check the table
+────────────────────────
+  1. Scroll down
+  2. Find "Event Records" section
+  3. Your event should appear in the table
+  
+  Shows:
+    Event Name | Type | Date | Attendees | Satisfaction | Revenue | Action
+
+
+Frame 4: Refresh the page
+──────────────────────────
+  1. Press F5 (or Ctrl+R)
+  2. Page refreshes
+  3. Your event is still there!
+  
+  If yes → SUCCESS ✓ Your data is saved!
+
+
+═════════════════════════════════════════════════════════
+
+✅ YOU'RE DONE! THE APP IS WORKING!
+
+Now you can:
+  ✓ Create events
+  ✓ Add attendance data
+  ✓ Add engagement metrics
+  ✓ Export to CSV
+  ✓ All data saves automatically
+
+
+═════════════════════════════════════════════════════════
+
+EVERY TIME YOU WANT TO USE IT:
+
+  TERMINAL 1 (Keep open):
+    1. Open PowerShell in project folder
+    2. Type: npm run dev
+    3. Keep this window open
+
+  TERMINAL 2 (For opening app):
+    1. Open another PowerShell
+    2. Type: .\quick-start.bat
+    3. Choose option 3
+    4. Or double-click jhon.html
+
+  WHEN DONE:
+    1. Close browser
+    2. In TERMINAL 1, press: Ctrl+C
+    3. Type: Y
+    4. Press Enter
+
+
+═════════════════════════════════════════════════════════
+
+PROBLEMS? Try these:
+
+❌ "npm not found"
+  → Reinstall Node.js, restart computer
+
+❌ "Can't connect to MongoDB"
+  → Make sure it's running, check .env file
+
+❌ "Can't reach localhost:5000"
+  → TERMINAL 1 (backend) must be running
+
+❌ "No data saves"
+  → Backend must be running
+  → Hard refresh: Ctrl+Shift+R
+
+❌ "Page looks broken"
+  → Hard refresh: Ctrl+Shift+R
+
+
+═════════════════════════════════════════════════════════
+
+Read the guides for more help:
+  → COMPLETE_SETUP.md (detailed)
+  → SETUP_GUIDE.md (step-by-step)
+  → MONGODB_SETUP.md (database help)
+
+
+Good luck! Follow these steps and it will work! 🚀

@@ -1,0 +1,210 @@
+SETUP CHECKLIST - EVENT TRACKER APPLICATION
+============================================
+
+BEFORE YOU START:
+  ☐ Do you have Node.js installed? 
+    → If no: Download from nodejs.org and install
+    → If yes: Continue ✓
+    
+  ☐ Do you have internet connection?
+    → Required for steps ✓
+
+
+═══════════════════════════════════════════════════════════
+
+✅ STEP 1: INSTALL DEPENDENCIES (5 minutes)
+
+  ☐ Open PowerShell in your project folder
+  ☐ Right-click → "Open in PowerShell"
+  ☐ Type: .\quick-start.bat
+  ☐ Choose option 1
+  ☐ Wait for completion (green checkmarks appear)
+  ☐ You see the menu again = SUCCESS ✓
+
+  VERIFY: Check for "node_modules" folder in your project
+
+
+═══════════════════════════════════════════════════════════
+
+✅ STEP 2: SETUP MONGODB (10 minutes)
+
+  Choose ONE option:
+
+  OPTION A - MongoDB Atlas (Cloud - Recommended)
+  ──────────────────────────────────────────────
+  ☐ Go to: mongodb.com/cloud/atlas
+  ☐ Create free account
+  ☐ Verify email
+  ☐ Create free cluster
+  ☐ Create database user (username: eventtracker)
+  ☐ Add your IP address (Allow from anywhere)
+  ☐ Get connection string
+  ☐ Open .env file in your project
+  ☐ Replace MONGODB_URI with your connection string
+  ☐ Save .env file
+  ☐ Test: You can connect to MongoDB = SUCCESS ✓
+
+  OR
+
+  OPTION B - MongoDB Local
+  ────────────────────────
+  ☐ Download MongoDB from mongodb.com
+  ☐ Install it on your computer
+  ☐ Restart computer
+  ☐ Open PowerShell
+  ☐ Type: mongosh
+  ☐ You see connection message = SUCCESS ✓
+  ☐ Type: exit
+
+
+═══════════════════════════════════════════════════════════
+
+✅ STEP 3: START BACKEND SERVER (1 minute)
+
+  ⚠️ IMPORTANT: Keep this window OPEN while using the app!
+
+  ☐ Open PowerShell in your project folder
+  ☐ Type: npm run dev
+     OR
+     .\start-server.bat
+  ☐ Wait for message: "Server running on port 5000"
+  ☐ You see "MongoDB connected successfully" = SUCCESS ✓
+  
+  ⚠️ DO NOT CLOSE THIS WINDOW!
+
+
+═══════════════════════════════════════════════════════════
+
+✅ STEP 4: OPEN THE APPLICATION (instant)
+
+  ☐ Keep backend server running (Step 3)
+  ☐ Open a NEW PowerShell window
+  ☐ Go to your project folder
+  ☐ Type: .\quick-start.bat
+  ☐ Choose option 3
+     OR
+     Double-click: jhon.html
+  ☐ Browser opens with the app = SUCCESS ✓
+
+
+═══════════════════════════════════════════════════════════
+
+✅ STEP 5: TEST THE APP (2 minutes)
+
+  ☐ In the app form, fill in:
+    - Event Name: "Test Event"
+    - Event Type: Select any option
+    - Date: Pick today
+    - Time: Any time
+    - Location: "Test Location"
+  
+  ☐ Click: "Record Event" button
+  ☐ You see success message
+  ☐ Scroll down to "Event Records" section
+  ☐ Your event appears in the table = SUCCESS ✓
+  
+  ☐ Refresh the page (F5)
+  ☐ Your event is still in the table = SUCCESS ✓
+  
+  ☐ Your data is being saved! 🎉
+
+
+═══════════════════════════════════════════════════════════
+
+🎉 COMPLETE! YOU'RE ALL DONE!
+
+Now you can:
+  ✓ Record events
+  ✓ Track attendance
+  ✓ Log engagement metrics
+  ✓ Record performance data
+  ✓ Rate participant experience
+  ✓ Export data to CSV
+  ✓ All data is saved automatically!
+
+
+═══════════════════════════════════════════════════════════
+
+EVERY TIME YOU USE THE APP:
+
+  1. Start Backend:
+     Open PowerShell → Type: npm run dev
+     Keep this window open
+
+  2. Open App:
+     Double-click: jhon.html
+     OR: Type in new PowerShell: .\quick-start.bat (option 3)
+
+  3. Use normally
+
+  4. When done:
+     Close app
+     Stop backend: Press Ctrl+C in PowerShell
+
+
+═══════════════════════════════════════════════════════════
+
+FILES YOU NEED TO KNOW:
+
+  jhon.html           ← Open this in browser to use the app
+  server.js           ← Backend server (don't edit)
+  .env                ← Configuration (edit for MongoDB)
+  
+  install.bat         ← Run to install dependencies
+  start-server.bat    ← Run to start backend
+  quick-start.bat     ← Run for easy menu
+  
+  COMPLETE_SETUP.md   ← Full detailed guide (READ THIS!)
+  SETUP_GUIDE.md      ← Step-by-step instructions
+  MONGODB_SETUP.md    ← MongoDB help
+
+
+═══════════════════════════════════════════════════════════
+
+QUICK COMMANDS:
+
+  Install dependencies:  npm install
+  Start backend:         npm run dev
+  Stop backend:          Ctrl + C
+  Check Node version:    node --version
+
+
+═══════════════════════════════════════════════════════════
+
+TROUBLESHOOTING QUICK FIXES:
+
+❌ "npm not recognized"
+   → Restart computer after installing Node.js
+
+❌ "Can't connect to MongoDB"
+   → Make sure MongoDB is running
+   → Check connection string in .env
+
+❌ "Cannot reach localhost:5000"
+   → Backend not running - do Step 3 again
+
+❌ "No data saves"
+   → Check if backend is running
+   → Hard refresh: Ctrl+Shift+R
+
+❌ "Page looks broken"
+   → Hard refresh: Ctrl+Shift+R
+   → Clear browser cache
+
+
+═══════════════════════════════════════════════════════════
+
+NEED HELP?
+
+  1. Read COMPLETE_SETUP.md (detailed instructions)
+  2. Read SETUP_GUIDE.md (step-by-step with examples)
+  3. Read MONGODB_SETUP.md (database help)
+  4. Check browser console: Press F12 → Console tab
+  5. Check server terminal for error messages
+
+
+═══════════════════════════════════════════════════════════
+
+Print this checklist and check off each box as you complete!
+
+Good luck! You can do this! 🚀
